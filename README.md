@@ -20,13 +20,22 @@ python -m venv .venv && . .venv/bin/activate
 # 2) Install dependencies
 pip install -r requirements.txt
 
-# 3) Run a test fit (replace with CSVs)
-python fit_example.py --data path/to/data.csv --errors path/to/errors.csv --outdir ./outputs
+# 3) Run a test fit with your file naming convention
+
+# Each dataset comes as a pair:
+#   data_<sample>.csv
+#   error_<sample>.csv
+#
+# Example:
+python fit_example.py \
+  --data path/to/data_1_5mgml1_D2O_1GDL_timelapse.csv \
+  --errors path/to/error_1_5mgml1_D2O_1GDL_timelapse.csv \
+  --outdir ./outputs
 ```
 
 **CSV format expected**
-- `data.csv`  : columns = `q, I(t0), I(t1), ...`
-- `errors.csv`: columns = `q, err(t0), err(t1), ...`
+- `data_<sample>.csv`  : columns = `q, I(t0), I(t1), ...`
+- `error_<sample>.csv`: columns = `q, err(t0), err(t1), ...`
 Both must share the same `q` vector.
 
 **Outputs**
