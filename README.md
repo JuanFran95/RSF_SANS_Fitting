@@ -6,7 +6,7 @@ Minimal, anonymised code to reproduce the analysis logic used for fitting time-r
 - `models.py` — model functions:
   - `func`: power-law + Lorentzian + background
   - `func2`: exp-modulated power-law + Lorentzian + Gaussian + background
-- `fit_example.py` — a compact two-step fitter that:
+- `fit_script.py` — a compact two-step fitter that:
   1. Fits `func` (baseline) to seed parameters
   2. Fits `func2` with moderated bounds
   3. Saves parameters, uncertainties, fits, and χ² into a single `.npz`
